@@ -93,7 +93,9 @@ class _ChatScreenState extends State<ChatScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Row(
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 4,
             children: [
               ActionChip(
                 avatar: const Icon(Icons.bolt, size: 18),
@@ -103,7 +105,6 @@ class _ChatScreenState extends State<ChatScreen> {
                   _parseInput(_textController.text);
                 },
               ),
-              const SizedBox(width: 8),
               ActionChip(
                 avatar: const Icon(Icons.receipt_long, size: 18),
                 label: Text(l10n.chipSupplierBill),
