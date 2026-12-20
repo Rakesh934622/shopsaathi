@@ -1,0 +1,10 @@
+name: shopsaathi_client
+description: Generated Serverpod client for ShopSaathi. Run `serverpod generate` inside shopsaathi_server to regenerate.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.4.0
+
+dependencies:
+  serverpod_client: 2.9.6

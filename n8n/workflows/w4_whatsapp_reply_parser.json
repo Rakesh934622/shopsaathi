@@ -1,0 +1,55 @@
+{
+  "name": "W4 WhatsApp Reply Parser",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "WhatsApp Inbound",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "w4-whatsapp-reply",
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "parse",
+      "name": "Parse Promise Date",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.OPENAI_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: 'Extract payment promise from reply. Output JSON: {intent, promiseOffsetDays, confidence}' }, { role: 'user', content: $json.body.rawText }] }) }}"
+      }
+    },
+    {
+      "id": "callback",
+      "name": "Notify Serverpod",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [720, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SERVERPOD_WEBHOOK_URL + '/onWhatsAppReply' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ shopId: 1, fromPhone: $('WhatsApp Inbound').item.json.body.fromPhone, rawText: $('WhatsApp Inbound').item.json.body.rawText, intent: JSON.parse($json.choices[0].message.content).intent, confidence: JSON.parse($json.choices[0].message.content).confidence }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "WhatsApp Inbound": { "main": [[{ "node": "Parse Promise Date", "type": "main", "index": 0 }]] },
+    "Parse Promise Date": { "main": [[{ "node": "Notify Serverpod", "type": "main", "index": 0 }]] }
+  }
+}

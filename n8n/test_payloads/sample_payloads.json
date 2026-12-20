@@ -1,0 +1,16 @@
+{
+  "w1_voice_sale": {
+    "shopId": 1,
+    "language": "te",
+    "transcript": "₹30 sugar ivvu, 450g toor dal ivvu"
+  },
+  "w3_reminder_draft": {
+    "customerName": "Suresh",
+    "balanceFormatted": "₹200",
+    "language": "te"
+  },
+  "w4_whatsapp_reply": {
+    "fromPhone": "+919876543210",
+    "rawText": "Repu morning istha anna"
+  }
+}

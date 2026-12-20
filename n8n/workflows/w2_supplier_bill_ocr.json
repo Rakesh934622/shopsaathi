@@ -1,0 +1,52 @@
+{
+  "name": "W2 Supplier Bill OCR",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Webhook W2",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "w2-supplier-bill-ocr",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "vision",
+      "name": "Vision OCR Extract",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.OPENAI_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [{ type: 'text', text: 'Extract supplier bill lines as JSON: {lines:[{rawName,qty,unit,rateRs}],confidence}' }, { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + $json.body.imageBase64 } }] }] }) }}"
+      }
+    },
+    {
+      "id": "respond",
+      "name": "Respond JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [720, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.parse($json.choices[0].message.content) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook W2": { "main": [[{ "node": "Vision OCR Extract", "type": "main", "index": 0 }]] },
+    "Vision OCR Extract": { "main": [[{ "node": "Respond JSON", "type": "main", "index": 0 }]] }
+  }
+}

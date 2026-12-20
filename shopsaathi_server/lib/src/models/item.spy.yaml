@@ -1,0 +1,15 @@
+class: Item
+table: item
+fields:
+  shopId: int
+  nameEn: String
+  nameTe: String
+  nameHi: String
+  aliases: List<String>
+  baseUnit: String # 'g', 'ml', 'pcs'
+  lowStockThresholdBase: int
+  archived: bool, default=false
+  updatedAt: DateTime
+indexes:
+  item_shop_idx:
+    fields: shopId

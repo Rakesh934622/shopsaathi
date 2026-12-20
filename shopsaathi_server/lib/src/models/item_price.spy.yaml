@@ -1,0 +1,12 @@
+class: ItemPrice
+table: item_price
+fields:
+  itemId: int
+  # Price per 1000 base units (i.e. per kg / per L) when baseUnit is g/ml, or per 1 pc when baseUnit is pcs
+  sellPricePerUnitPaise: int
+  costPricePerUnitPaise: int
+  effectiveFrom: DateTime
+  createdBy: String
+indexes:
+  item_price_effective_idx:
+    fields: itemId, effectiveFrom

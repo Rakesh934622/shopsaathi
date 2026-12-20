@@ -1,0 +1,12 @@
+class: SyncOp
+table: sync_op
+fields:
+  shopId: int
+  clientOpId: String
+  opType: String # 'sale', 'khata_credit', 'khata_payment', 'stock_adjust', 'price_update'
+  payloadJson: String
+  appliedAt: DateTime
+indexes:
+  sync_op_client_id_idx:
+    fields: shopId, clientOpId
+    unique: true

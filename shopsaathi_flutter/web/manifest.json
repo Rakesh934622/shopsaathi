@@ -1,0 +1,9 @@
+{
+  "name": "ShopSaathi",
+  "short_name": "ShopSaathi",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#1B5E20",
+  "description": "Talk, snap, tap. Your shop runs itself."
+}

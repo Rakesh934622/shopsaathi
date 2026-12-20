@@ -1,0 +1,15 @@
+class: WhatsAppInbound
+table: whatsapp_inbound
+fields:
+  shopId: int
+  customerId: int?
+  fromPhone: String
+  rawText: String
+  parsedPromiseDate: DateTime?
+  intent: String # 'promise_to_pay', 'opt_out', 'ambiguous', 'other'
+  confidence: double
+  reviewed: bool, default=false
+  receivedAt: DateTime
+indexes:
+  wa_inbound_shop_idx:
+    fields: shopId, receivedAt

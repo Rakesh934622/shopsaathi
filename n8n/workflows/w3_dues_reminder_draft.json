@@ -1,0 +1,52 @@
+{
+  "name": "W3 Dues Reminder Draft",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Webhook W3",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "w3-dues-reminder-draft",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "draft",
+      "name": "Draft Polite Reminder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.OPENAI_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: 'Draft a polite kirana dues reminder in language ' + $json.body.language + '. Output JSON: {draftText}' }, { role: 'user', content: 'Customer: ' + $json.body.customerName + ', Balance: ' + $json.body.balanceFormatted }] }) }}"
+      }
+    },
+    {
+      "id": "respond",
+      "name": "Respond JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [720, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.parse($json.choices[0].message.content) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook W3": { "main": [[{ "node": "Draft Polite Reminder", "type": "main", "index": 0 }]] },
+    "Draft Polite Reminder": { "main": [[{ "node": "Respond JSON", "type": "main", "index": 0 }]] }
+  }
+}

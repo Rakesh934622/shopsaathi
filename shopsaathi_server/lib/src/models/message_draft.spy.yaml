@@ -1,0 +1,16 @@
+class: MessageDraft
+table: message_draft
+fields:
+  shopId: int
+  customerId: int?
+  supplierName: String?
+  kind: String # 'dues_reminder', 'restock'
+  text: String
+  language: String
+  status: String # 'draft', 'approved', 'sent', 'failed', 'discarded'
+  createdAt: DateTime
+  approvedAt: DateTime?
+  sentAt: DateTime?
+indexes:
+  message_draft_shop_idx:
+    fields: shopId, status

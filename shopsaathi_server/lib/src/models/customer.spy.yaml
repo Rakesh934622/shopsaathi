@@ -1,0 +1,18 @@
+class: Customer
+table: customer
+fields:
+  shopId: int
+  name: String
+  phone: String
+  nickname: String?
+  locality: String?
+  language: String, default='te'
+  promisedDate: DateTime?
+  promisedText: String?
+  optedOut: bool, default=false
+  lastRemindedAt: DateTime?
+  createdAt: DateTime
+indexes:
+  customer_shop_phone_idx:
+    fields: shopId, phone
+    unique: true

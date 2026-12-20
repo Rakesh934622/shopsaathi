@@ -1,0 +1,39 @@
+dashboard:
+  - getHomeSummary:
+item:
+  - listItems:
+  - addItem:
+  - updateItem:
+  - archiveItem:
+khata:
+  - createCustomer:
+  - listCustomers:
+  - getPendingBalancePaise:
+  - addCredit:
+  - recordPayment:
+  - reverseEntry:
+onboarding:
+  - loadStarterPack:
+pricing:
+  - updatePrice:
+  - getPriceHistory:
+  - getCurrentPrice:
+reminder:
+  - draftDuesReminder:
+  - approveAndSend:
+  - discardDraft:
+sale:
+  - commitSale:
+  - reverseSale:
+stock:
+  - getItemStockBase:
+  - adjustStock:
+supplierBill:
+  - submitBillPhoto:
+  - confirmStockIn:
+sync:
+  - applyOps:
+voice:
+  - parseAndResolve:
+webhook:
+  - onWhatsAppReply:

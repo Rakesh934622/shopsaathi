@@ -1,0 +1,52 @@
+{
+  "name": "W5 Low Stock Restock Draft",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Webhook W5",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "w5-low-stock-restock",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "draft",
+      "name": "Draft Restock Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.OPENAI_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: 'Draft a short supplier restock WhatsApp message. Output JSON: {draftText}' }, { role: 'user', content: JSON.stringify($json.body.items) }] }) }}"
+      }
+    },
+    {
+      "id": "respond",
+      "name": "Respond JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [720, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.parse($json.choices[0].message.content) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook W5": { "main": [[{ "node": "Draft Restock Message", "type": "main", "index": 0 }]] },
+    "Draft Restock Message": { "main": [[{ "node": "Respond JSON", "type": "main", "index": 0 }]] }
+  }
+}

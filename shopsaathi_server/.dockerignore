@@ -1,0 +1,10 @@
+.dart_tool/
+packages/
+build/
+bin/server
+bin/server.exe
+config/passwords.yaml
+*.iml
+.idea/
+.vscode/
+coverage/

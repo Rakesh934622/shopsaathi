@@ -1,0 +1,18 @@
+class: KhataEntry
+table: khata_entry
+fields:
+  shopId: int
+  customerId: int
+  type: String # 'credit', 'payment', 'reversal'
+  amountPaise: int
+  refSaleId: int?
+  reversedEntryId: int?
+  note: String?
+  createdAt: DateTime
+  clientOpId: String?
+indexes:
+  khata_customer_idx:
+    fields: customerId, createdAt
+  khata_client_op_idx:
+    fields: clientOpId
+    unique: true

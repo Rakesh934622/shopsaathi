@@ -1,0 +1,8 @@
+class: Shop
+table: shop
+fields:
+  name: String
+  ownerName: String
+  language: String, default='te'
+  timezone: String, default='Asia/Kolkata'
+  createdAt: DateTime

@@ -1,0 +1,13 @@
+class: SupplierBill
+table: supplier_bill
+fields:
+  shopId: int
+  supplierName: String?
+  imageUrl: String
+  ocrJson: String
+  status: String # 'pending', 'confirmed', 'rejected'
+  createdAt: DateTime
+  confirmedAt: DateTime?
+indexes:
+  supplier_bill_shop_idx:
+    fields: shopId, createdAt

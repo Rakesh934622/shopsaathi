@@ -1,0 +1,13 @@
+class: StockMovement
+table: stock_movement
+fields:
+  shopId: int
+  itemId: int
+  deltaBase: int # positive for stock_in/reversal, negative for sale
+  reason: String # 'sale', 'stock_in', 'adjust', 'reversal'
+  refId: int?
+  note: String?
+  createdAt: DateTime
+indexes:
+  stock_movement_item_idx:
+    fields: itemId, createdAt

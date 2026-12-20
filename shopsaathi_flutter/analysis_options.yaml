@@ -1,0 +1,14 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Flutter 3.50+ emits broad migration hints for package:flutter/material.dart
+    # on the long-term stable track; keep analysis focused on real errors.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - web/**
+
+linter:
+  rules:
+    prefer_const_constructors: false

@@ -1,0 +1,52 @@
+{
+  "name": "W1 Voice to Sale Intent",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Webhook W1",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "w1-voice-intent",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "llm",
+      "name": "Extract Sale Intent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.OPENAI_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: 'Extract kirana sale items as JSON: {items:[{rawName,qty,unit,amountRs}],confidence}' }, { role: 'user', content: $json.body.transcript }] }) }}"
+      }
+    },
+    {
+      "id": "respond",
+      "name": "Respond JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [720, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.parse($json.choices[0].message.content) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook W1": { "main": [[{ "node": "Extract Sale Intent", "type": "main", "index": 0 }]] },
+    "Extract Sale Intent": { "main": [[{ "node": "Respond JSON", "type": "main", "index": 0 }]] }
+  }
+}

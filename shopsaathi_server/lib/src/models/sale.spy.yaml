@@ -1,0 +1,18 @@
+class: Sale
+table: sale
+fields:
+  shopId: int
+  createdAt: DateTime
+  source: String # 'voice', 'manual', 'sync'
+  customerId: int?
+  paymentMode: String # 'cash', 'credit'
+  totalPaise: int
+  reversedBySaleId: int?
+  isReversal: bool, default=false
+  clientOpId: String?
+indexes:
+  sale_shop_created_idx:
+    fields: shopId, createdAt
+  sale_client_op_idx:
+    fields: clientOpId
+    unique: true

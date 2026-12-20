@@ -1,0 +1,13 @@
+class: SaleLine
+table: sale_line
+fields:
+  saleId: int
+  itemId: int
+  qtyBase: int
+  # Snapshots locked at time of sale (per kg/L/pc in paise)
+  unitPriceSnapshotPaise: int
+  costPriceSnapshotPaise: int
+  lineTotalPaise: int
+indexes:
+  sale_line_sale_idx:
+    fields: saleId

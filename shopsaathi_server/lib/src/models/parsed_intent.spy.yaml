@@ -1,0 +1,13 @@
+class: ParsedIntentLine
+fields:
+  rawName: String
+  matchedItemId: int?
+  matchedItemName: String?
+  suggestions: List<String>
+  qtyBase: int?
+  lineTotalPaise: int?
+  unitPricePaise: int?
+  costPricePaise: int?
+  confidence: double
+  isReverseCalculated: bool
+  needsDisambiguation: bool
